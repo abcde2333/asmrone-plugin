@@ -1,0 +1,16 @@
+{
+  "name": "ASMR Online 源",
+  "apiVersion": 2,
+  "sources": [
+    {
+      "key": "asmrone",
+      "name": "ASMR Online",
+      "version": "0.0.1",
+      "minAppVersion": "0.13.6",
+      "type": "voice",
+      "category": "asmr",
+      "file": "asmrone.js",
+      "description": "DLsite 同人音声在线目录，支持多轨播放与中文字幕"
+    }
+  ]
+}
