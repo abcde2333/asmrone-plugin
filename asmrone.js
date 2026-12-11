@@ -7,11 +7,21 @@
   const AUDIO_EXT = new Set(['mp3', 'wav', 'flac', 'm4a', 'aac', 'ogg']);
   const VIDEO_EXT = new Set(['mp4', 'webm', 'm4v']);
   const ORDERS = new Set(['create_date', 'dl_count', 'rate_average_2dp', 'review_count', 'release']);
+  const FAVORITE_FILTERS = new Set(['marked', 'listening', 'listened', 'replay', 'postponed']);
+  const FAVORITE_ORDERS = new Set(['updated_at', 'userRating', 'release', 'dl_count']);
+  const TOKEN_KEY = 'auth.token';
+  const NAME_KEY = 'auth.name';
   const trees = Park.utils.lruMap(8);
   const waitTurn = Park.utils.rateLimiter(200);
 
   const copy = {
     'zh-Hant': {
+      '我的收藏': '我的收藏', '类型': '類型', '收藏': '收藏', '在听': '在聽', '听过': '聽過',
+      '重听': '重聽', '稍后': '稍後', '我的评价': '我的評價', '收藏时间': '收藏時間', '发售日': '發售日',
+      '用户名': '使用者名稱', '密码': '密碼', 'ASMR Online 账号': 'ASMR Online 帳號',
+      '使用 asmr.one 账号登录后可查看收藏与进度': '使用 asmr.one 帳號登入後可查看收藏與進度',
+      '请先登录': '請先登入', '登录已失效，请重新登录': '登入已失效，請重新登入',
+      '账号或密码错误': '帳號或密碼錯誤', '请输入账号和密码': '請輸入帳號和密碼',
       'DLsite 同人音声在线目录，支持多轨播放与中文字幕': 'DLsite 同人音聲線上目錄，支援多軌播放與中文字幕',
       '热门推荐': '熱門推薦', '最多下载': '最多下載', '评分最高': '評分最高', '有字幕': '有字幕',
       '仅显示带字幕': '僅顯示帶字幕', '下载量': '下載量', '评分': '評分', '评论数': '評論數', '发售时间': '發售時間',
@@ -23,6 +33,12 @@
       '站点返回 HTTP {status}': '站點傳回 HTTP {status}',
     },
     ja: {
+      '我的收藏': 'お気に入り', '类型': '種類', '收藏': 'お気に入り', '在听': '再生中', '听过': '再生済み',
+      '重听': '聴き直し', '稍后': 'あとで', '我的评价': 'マイレビュー', '收藏时间': 'お気に入り登録日', '发售日': '発売日',
+      '用户名': 'ユーザー名', '密码': 'パスワード', 'ASMR Online 账号': 'ASMR Online アカウント',
+      '使用 asmr.one 账号登录后可查看收藏与进度': 'asmr.one アカウントでログインすると、お気に入りと進捗を表示できます',
+      '请先登录': 'ログインしてください', '登录已失效，请重新登录': 'ログインの有効期限が切れました。再度ログインしてください',
+      '账号或密码错误': 'アカウントまたはパスワードが正しくありません', '请输入账号和密码': 'アカウントとパスワードを入力してください',
       'DLsite 同人音声在线目录，支持多轨播放与中文字幕': 'DLsiteの同人音声オンライン目録。マルチトラック再生と中国語字幕に対応',
       '热门推荐': '人気のおすすめ', '最多下载': 'ダウンロード数順', '评分最高': '評価が高い順', '有字幕': '字幕あり',
       '仅显示带字幕': '字幕ありのみ表示', '下载量': 'ダウンロード数', '评分': '評価', '评论数': 'レビュー数', '发售时间': '発売日',
@@ -35,6 +51,12 @@
       '站点返回 HTTP {status}': 'サイトが HTTP {status} を返しました',
     },
     ko: {
+      '我的收藏': '내 즐겨찾기', '类型': '종류', '收藏': '즐겨찾기', '在听': '듣는 중', '听过': '들은 작품',
+      '重听': '다시 듣기', '稍后': '나중에', '我的评价': '내 리뷰', '收藏时间': '즐겨찾기한 날짜', '发售日': '발매일',
+      '用户名': '사용자 이름', '密码': '비밀번호', 'ASMR Online 账号': 'ASMR Online 계정',
+      '使用 asmr.one 账号登录后可查看收藏与进度': 'asmr.one 계정으로 로그인하면 즐겨찾기와 진행 상황을 볼 수 있습니다',
+      '请先登录': '먼저 로그인하세요', '登录已失效，请重新登录': '로그인이 만료되었습니다. 다시 로그인하세요',
+      '账号或密码错误': '계정 또는 비밀번호가 올바르지 않습니다', '请输入账号和密码': '계정과 비밀번호를 입력하세요',
       'DLsite 同人音声在线目录，支持多轨播放与中文字幕': 'DLsite 동인 음성 온라인 목록, 다중 트랙 재생과 중국어 자막 지원',
       '热门推荐': '인기 추천', '最多下载': '다운로드 순', '评分最高': '평점 높은 순', '有字幕': '자막 있음',
       '仅显示带字幕': '자막 있는 항목만', '下载量': '다운로드 수', '评分': '평점', '评论数': '리뷰 수', '发售时间': '발매일',
@@ -47,6 +69,12 @@
       '站点返回 HTTP {status}': '사이트가 HTTP {status}를 반환했습니다',
     },
     en: {
+      '我的收藏': 'My favorites', '类型': 'Type', '收藏': 'Favorites', '在听': 'Listening', '听过': 'Listened',
+      '重听': 'Replay', '稍后': 'Later', '我的评价': 'My reviews', '收藏时间': 'Favorited date', '发售日': 'Release date',
+      '用户名': 'Username', '密码': 'Password', 'ASMR Online 账号': 'ASMR Online account',
+      '使用 asmr.one 账号登录后可查看收藏与进度': 'Sign in with your asmr.one account to view favorites and progress',
+      '请先登录': 'Please sign in', '登录已失效，请重新登录': 'Your session has expired, please sign in again',
+      '账号或密码错误': 'Incorrect username or password', '请输入账号和密码': 'Enter your username and password',
       'DLsite 同人音声在线目录，支持多轨播放与中文字幕': 'DLsite doujin voice catalog with multi-track playback and Chinese subtitles',
       '热门推荐': 'Popular picks', '最多下载': 'Most downloaded', '评分最高': 'Top rated', '有字幕': 'Subtitled',
       '仅显示带字幕': 'Subtitled only', '下载量': 'Downloads', '评分': 'Rating', '评论数': 'Reviews', '发售时间': 'Release date',
@@ -59,6 +87,12 @@
       '站点返回 HTTP {status}': 'The site returned HTTP {status}',
     },
     es: {
+      '我的收藏': 'Mis favoritos', '类型': 'Tipo', '收藏': 'Favoritos', '在听': 'Escuchando', '听过': 'Escuchados',
+      '重听': 'Repetir', '稍后': 'Más tarde', '我的评价': 'Mis reseñas', '收藏时间': 'Fecha de favorito', '发售日': 'Fecha de lanzamiento',
+      '用户名': 'Usuario', '密码': 'Contraseña', 'ASMR Online 账号': 'Cuenta de ASMR Online',
+      '使用 asmr.one 账号登录后可查看收藏与进度': 'Inicia sesión con tu cuenta de asmr.one para ver favoritos y progreso',
+      '请先登录': 'Inicia sesión', '登录已失效，请重新登录': 'La sesión ha caducado, inicia sesión de nuevo',
+      '账号或密码错误': 'Usuario o contraseña incorrectos', '请输入账号和密码': 'Introduce tu usuario y contraseña',
       'DLsite 同人音声在线目录，支持多轨播放与中文字幕': 'Catálogo de audios doujin de DLsite con reproducción multipista y subtítulos en chino',
       '热门推荐': 'Recomendados populares', '最多下载': 'Más descargados', '评分最高': 'Mejor valorados', '有字幕': 'Con subtítulos',
       '仅显示带字幕': 'Solo con subtítulos', '下载量': 'Descargas', '评分': 'Valoración', '评论数': 'Reseñas', '发售时间': 'Fecha de lanzamiento',
@@ -71,6 +105,12 @@
       '站点返回 HTTP {status}': 'El sitio devolvió HTTP {status}',
     },
     ru: {
+      '我的收藏': 'Избранное', '类型': 'Тип', '收藏': 'Избранное', '在听': 'Слушаю', '听过': 'Прослушано',
+      '重听': 'Переслушать', '稍后': 'Позже', '我的评价': 'Мои отзывы', '收藏时间': 'Дата добавления', '发售日': 'Дата выпуска',
+      '用户名': 'Имя пользователя', '密码': 'Пароль', 'ASMR Online 账号': 'Аккаунт ASMR Online',
+      '使用 asmr.one 账号登录后可查看收藏与进度': 'Войдите в аккаунт asmr.one, чтобы видеть избранное и прогресс',
+      '请先登录': 'Войдите', '登录已失效，请重新登录': 'Сеанс истёк, войдите снова',
+      '账号或密码错误': 'Неверное имя пользователя или пароль', '请输入账号和密码': 'Введите имя пользователя и пароль',
       'DLsite 同人音声在线目录，支持多轨播放与中文字幕': 'Каталог додзин-аудио DLsite с многодорожечным воспроизведением и китайскими субтитрами',
       '热门推荐': 'Популярные', '最多下载': 'Самые скачиваемые', '评分最高': 'С высоким рейтингом', '有字幕': 'С субтитрами',
       '仅显示带字幕': 'Только с субтитрами', '下载量': 'Скачивания', '评分': 'Рейтинг', '评论数': 'Отзывы', '发售时间': 'Дата выпуска',
@@ -83,6 +123,12 @@
       '站点返回 HTTP {status}': 'Сайт вернул HTTP {status}',
     },
     ar: {
+      '我的收藏': 'المفضلة', '类型': 'النوع', '收藏': 'المفضلة', '在听': 'قيد الاستماع', '听过': 'تم الاستماع',
+      '重听': 'إعادة الاستماع', '稍后': 'لاحقًا', '我的评价': 'مراجعاتي', '收藏时间': 'تاريخ الإضافة', '发售日': 'تاريخ الإصدار',
+      '用户名': 'اسم المستخدم', '密码': 'كلمة المرور', 'ASMR Online 账号': 'حساب ASMR Online',
+      '使用 asmr.one 账号登录后可查看收藏与进度': 'سجّل الدخول بحساب asmr.one لعرض المفضلة والتقدم',
+      '请先登录': 'يرجى تسجيل الدخول', '登录已失效，请重新登录': 'انتهت الجلسة، يرجى تسجيل الدخول مجددًا',
+      '账号或密码错误': 'اسم المستخدم أو كلمة المرور غير صحيحة', '请输入账号和密码': 'أدخل اسم المستخدم وكلمة المرور',
       'DLsite 同人音声在线目录，支持多轨播放与中文字幕': 'فهرس صوتيات دوجين من DLsite مع تشغيل متعدد المسارات وترجمات صينية',
       '热门推荐': 'مختارات رائجة', '最多下载': 'الأكثر تنزيلًا', '评分最高': 'الأعلى تقييمًا', '有字幕': 'مع ترجمة',
       '仅显示带字幕': 'مع ترجمة فقط', '下载量': 'التنزيلات', '评分': 'التقييم', '评论数': 'المراجعات', '发售时间': 'تاريخ الإصدار',
@@ -102,7 +148,7 @@
     i18n: copy,
     key: 'asmrone',
     name: 'ASMR Online',
-    version: '0.0.1',
+    version: '0.0.2',
     minAppVersion: '0.13.6',
     type: 'voice',
     category: 'asmr',
@@ -120,6 +166,17 @@
       {key: 'popular', label: '最多下载', options: [subtitleOption()]},
       {key: 'rating', label: '评分最高', options: [subtitleOption()]},
       {key: 'subtitle', label: '有字幕', options: [subtitleOption()]},
+      {key: 'favorites', label: '我的收藏', options: [
+        {key: 'type', label: '类型', type: 'select', default: 'marked', values: [
+          {value: 'marked', label: '收藏'}, {value: 'listening', label: '在听'},
+          {value: 'listened', label: '听过'}, {value: 'replay', label: '重听'},
+          {value: 'postponed', label: '稍后'}, {value: 'reviews', label: '我的评价'},
+        ]},
+        {key: 'order', label: '排序', type: 'select', default: 'updated_at', values: [
+          {value: 'updated_at', label: '收藏时间'}, {value: 'userRating', label: '评分'},
+          {value: 'release', label: '发售日'}, {value: 'dl_count', label: '下载量'},
+        ]},
+      ]},
     ],
     searchFilters: [
       {key: 'order', label: '排序', type: 'select', default: 'create_date', values: [
@@ -135,6 +192,99 @@
     ],
     idPattern: '^((?:RJ|VJ|BJ)\\d{5,10}|\\d{1,10})$',
     idExample: 'RJ01722913',
+
+    account: {
+      type: 'password',
+      title: 'ASMR Online 账号',
+      hint: '使用 asmr.one 账号登录后可查看收藏与进度',
+      fields: [
+        {key: 'name', label: '用户名'},
+        {key: 'password', label: '密码', secret: true},
+      ],
+      async login(values) {
+        const name = String(values && values.name || '').trim();
+        const password = String(values && values.password || '');
+        if (!name || !password) throw Park.error('CONFIG', '请输入账号和密码');
+        await waitTurn();
+        const response = await this.http.post(API + '/api/auth/me', {json: {name, password}, timeout: 20000});
+        if (response.status === 401 || response.status === 403) throw Park.error('LOGIN_REQUIRED', '账号或密码错误');
+        if (response.status === 429) throw Park.error('HTTP', '请求过于频繁，请稍后重试', {status: 429, params: {status: 429}});
+        if (!response.ok) throw Park.error('HTTP', '站点返回 HTTP {status}', {status: response.status, params: {status: response.status}});
+        if (response.body.length > 1024 * 1024) throw Park.error('PARSE', '媒体数据无效');
+        const data = response.json();
+        const token = data && typeof data.token === 'string' ? data.token : '';
+        const user = data && data.user && typeof data.user === 'object' ? data.user : null;
+        if (!token || !user || user.loggedIn !== true) throw Park.error('PARSE', '媒体数据无效');
+        const display = typeof user.name === 'string' && user.name.trim() ? user.name.trim() : name;
+        this.store.set(TOKEN_KEY, token);
+        this.store.set(NAME_KEY, display);
+        await this.store.flush();
+        return {name: display};
+      },
+      async logout() {
+        await this.clearSession();
+      },
+      async status() {
+        const token = this.store.get(TOKEN_KEY, '');
+        const name = this.store.get(NAME_KEY, '');
+        if (typeof token !== 'string' || !token) return {loggedIn: false, configured: false};
+        try {
+          await waitTurn();
+          const response = await this.http.get(API + '/api/auth/me', {
+            headers: {Authorization: 'Bearer ' + token}, timeout: 20000,
+          });
+          if (response.ok) {
+            const data = response.json();
+            if (data && data.auth === true && data.user && data.user.loggedIn === true) {
+              const current = typeof data.user.name === 'string' && data.user.name.trim() ? data.user.name.trim() : name;
+              if (current !== name) {
+                this.store.set(NAME_KEY, current);
+                await this.store.flush();
+              }
+              return {loggedIn: true, name: current, configured: true};
+            }
+          }
+          if (response.status === 401 || response.status === 403) {
+            await this.clearSession();
+            return {loggedIn: false, configured: false};
+          }
+        } catch (_) {}
+        return {loggedIn: false, configured: true};
+      },
+    },
+    token() {
+      const token = this.store.get(TOKEN_KEY, '');
+      if (typeof token !== 'string' || !token) throw Park.error('LOGIN_REQUIRED', '请先登录');
+      return token;
+    },
+    async clearSession() {
+      this.store.set(TOKEN_KEY, '');
+      this.store.set(NAME_KEY, '');
+      try {
+        await this.store.flush();
+      } catch (_) {}
+    },
+    parseResponse(response) {
+      if (response.status === 401) throw Park.error('LOGIN_REQUIRED', '请先登录');
+      if (response.status === 403) throw Park.error('BLOCKED', '访问受限，请稍后重试', {status: 403});
+      if (response.status === 429) throw Park.error('HTTP', '请求过于频繁，请稍后重试', {status: 429, params: {status: 429}});
+      if (response.status === 404) throw Park.error('NOT_FOUND', '内容不存在或已被删除');
+      if (!response.ok) throw Park.error('HTTP', '站点返回 HTTP {status}', {status: response.status, params: {status: response.status}});
+      if (response.body.length > 8 * 1024 * 1024) throw Park.error('PARSE', '媒体数据无效');
+      return response.json();
+    },
+    async authGet(path, params) {
+      const token = this.token();
+      await waitTurn();
+      const response = await this.http.get(API + path, {
+        params, headers: {Authorization: 'Bearer ' + token}, timeout: 20000,
+      });
+      if (response.status === 401) {
+        await this.clearSession();
+        throw Park.error('LOGIN_REQUIRED', '登录已失效，请重新登录');
+      }
+      return this.parseResponse(response);
+    },
 
     workId(value) {
       const raw = String(value == null ? '' : value).trim();
@@ -178,26 +328,15 @@
     },
     async api(path, params) {
       await waitTurn();
-      const response = await this.http.get(API + path, {params, timeout: 20000});
-      if (response.status === 403) throw Park.error('BLOCKED', '访问受限，请稍后重试', {status: 403});
-      if (response.status === 429) throw Park.error('HTTP', '请求过于频繁，请稍后重试', {status: 429, params: {status: 429}});
-      if (response.status === 404) throw Park.error('NOT_FOUND', '内容不存在或已被删除');
-      if (!response.ok) throw Park.error('HTTP', '站点返回 HTTP {status}', {status: response.status, params: {status: response.status}});
-      if (response.body.length > 8 * 1024 * 1024) throw Park.error('PARSE', '媒体数据无效');
-      return response.json();
+      return this.parseResponse(await this.http.get(API + path, {params, timeout: 20000}));
     },
     async popular(page, subtitle) {
       await waitTurn();
-      const response = await this.http.post(API + '/api/recommender/popular', {
+      return this.parseResponse(await this.http.post(API + '/api/recommender/popular', {
         readOnly: true,
         timeout: 20000,
         json: {keyword: '', page, pageSize: PAGE_SIZE, subtitle, localSubtitledWorks: [], withPlaylistStatus: []},
-      });
-      if (response.status === 403) throw Park.error('BLOCKED', '访问受限，请稍后重试', {status: 403});
-      if (response.status === 429) throw Park.error('HTTP', '请求过于频繁，请稍后重试', {status: 429, params: {status: 429}});
-      if (!response.ok) throw Park.error('HTTP', '站点返回 HTTP {status}', {status: response.status, params: {status: response.status}});
-      if (response.body.length > 8 * 1024 * 1024) throw Park.error('PARSE', '媒体数据无效');
-      return response.json();
+      }));
     },
     item(work) {
       if (!work || typeof work !== 'object') throw Park.error('PARSE', '媒体数据无效');
@@ -243,9 +382,20 @@
         hasNext: Number.isFinite(total) && total >= 0 ? page * size < total : items.length >= size,
       };
     },
+    async favorites(request = {}) {
+      const options = request.options && typeof request.options === 'object' ? request.options : {};
+      const type = options.type === 'reviews' || FAVORITE_FILTERS.has(options.type) ? options.type : 'marked';
+      const order = FAVORITE_ORDERS.has(options.order) ? options.order : 'updated_at';
+      const page = this.pageNumber(request.page);
+      const params = {order, sort: 'desc', page, pageSize: PAGE_SIZE};
+      if (type !== 'reviews') params.filter = type;
+      const data = await this.authGet('/api/review', params);
+      return this.pageResult(data, page);
+    },
     async feed(key, request = {}) {
       const page = this.pageNumber(request.page);
       const subtitle = request.options && request.options.subtitle === true ? 1 : 0;
+      if (key === 'favorites') return this.favorites(request);
       if (key === 'recommend') return this.pageResult(await this.popular(page, subtitle), page);
       const feed = {
         new: {order: 'create_date'},
