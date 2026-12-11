@@ -16,7 +16,7 @@
 
   const copy = {
     'zh-Hant': {
-      '我的收藏': '我的收藏', '类型': '類型', '收藏': '收藏', '在听': '在聽', '听过': '聽過',
+      '我的收藏': '我的收藏', '类型': '類型', '收藏': '收藏', '标记': '標記', '在听': '在聽', '听过': '聽過',
       '重听': '重聽', '稍后': '稍後', '我的评价': '我的評價', '收藏时间': '收藏時間', '发售日': '發售日',
       '用户名': '使用者名稱', '密码': '密碼', 'ASMR Online 账号': 'ASMR Online 帳號',
       '使用 asmr.one 账号登录后可查看收藏与进度': '使用 asmr.one 帳號登入後可查看收藏與進度',
@@ -33,7 +33,7 @@
       '站点返回 HTTP {status}': '站點傳回 HTTP {status}',
     },
     ja: {
-      '我的收藏': 'お気に入り', '类型': '種類', '收藏': 'お気に入り', '在听': '再生中', '听过': '再生済み',
+      '我的收藏': 'お気に入り', '类型': '種類', '收藏': 'お気に入り', '标记': 'マーク', '在听': '再生中', '听过': '再生済み',
       '重听': '聴き直し', '稍后': 'あとで', '我的评价': 'マイレビュー', '收藏时间': 'お気に入り登録日', '发售日': '発売日',
       '用户名': 'ユーザー名', '密码': 'パスワード', 'ASMR Online 账号': 'ASMR Online アカウント',
       '使用 asmr.one 账号登录后可查看收藏与进度': 'asmr.one アカウントでログインすると、お気に入りと進捗を表示できます',
@@ -51,7 +51,7 @@
       '站点返回 HTTP {status}': 'サイトが HTTP {status} を返しました',
     },
     ko: {
-      '我的收藏': '내 즐겨찾기', '类型': '종류', '收藏': '즐겨찾기', '在听': '듣는 중', '听过': '들은 작품',
+      '我的收藏': '내 즐겨찾기', '类型': '종류', '收藏': '즐겨찾기', '标记': '표시', '在听': '듣는 중', '听过': '들은 작품',
       '重听': '다시 듣기', '稍后': '나중에', '我的评价': '내 리뷰', '收藏时间': '즐겨찾기한 날짜', '发售日': '발매일',
       '用户名': '사용자 이름', '密码': '비밀번호', 'ASMR Online 账号': 'ASMR Online 계정',
       '使用 asmr.one 账号登录后可查看收藏与进度': 'asmr.one 계정으로 로그인하면 즐겨찾기와 진행 상황을 볼 수 있습니다',
@@ -69,7 +69,7 @@
       '站点返回 HTTP {status}': '사이트가 HTTP {status}를 반환했습니다',
     },
     en: {
-      '我的收藏': 'My favorites', '类型': 'Type', '收藏': 'Favorites', '在听': 'Listening', '听过': 'Listened',
+      '我的收藏': 'My favorites', '类型': 'Type', '收藏': 'Favorites', '标记': 'Marked', '在听': 'Listening', '听过': 'Listened',
       '重听': 'Replay', '稍后': 'Later', '我的评价': 'My reviews', '收藏时间': 'Favorited date', '发售日': 'Release date',
       '用户名': 'Username', '密码': 'Password', 'ASMR Online 账号': 'ASMR Online account',
       '使用 asmr.one 账号登录后可查看收藏与进度': 'Sign in with your asmr.one account to view favorites and progress',
@@ -87,7 +87,7 @@
       '站点返回 HTTP {status}': 'The site returned HTTP {status}',
     },
     es: {
-      '我的收藏': 'Mis favoritos', '类型': 'Tipo', '收藏': 'Favoritos', '在听': 'Escuchando', '听过': 'Escuchados',
+      '我的收藏': 'Mis favoritos', '类型': 'Tipo', '收藏': 'Favoritos', '标记': 'Marcados', '在听': 'Escuchando', '听过': 'Escuchados',
       '重听': 'Repetir', '稍后': 'Más tarde', '我的评价': 'Mis reseñas', '收藏时间': 'Fecha de favorito', '发售日': 'Fecha de lanzamiento',
       '用户名': 'Usuario', '密码': 'Contraseña', 'ASMR Online 账号': 'Cuenta de ASMR Online',
       '使用 asmr.one 账号登录后可查看收藏与进度': 'Inicia sesión con tu cuenta de asmr.one para ver favoritos y progreso',
@@ -105,7 +105,7 @@
       '站点返回 HTTP {status}': 'El sitio devolvió HTTP {status}',
     },
     ru: {
-      '我的收藏': 'Избранное', '类型': 'Тип', '收藏': 'Избранное', '在听': 'Слушаю', '听过': 'Прослушано',
+      '我的收藏': 'Избранное', '类型': 'Тип', '收藏': 'Избранное', '标记': 'Отмечено', '在听': 'Слушаю', '听过': 'Прослушано',
       '重听': 'Переслушать', '稍后': 'Позже', '我的评价': 'Мои отзывы', '收藏时间': 'Дата добавления', '发售日': 'Дата выпуска',
       '用户名': 'Имя пользователя', '密码': 'Пароль', 'ASMR Online 账号': 'Аккаунт ASMR Online',
       '使用 asmr.one 账号登录后可查看收藏与进度': 'Войдите в аккаунт asmr.one, чтобы видеть избранное и прогресс',
@@ -123,7 +123,7 @@
       '站点返回 HTTP {status}': 'Сайт вернул HTTP {status}',
     },
     ar: {
-      '我的收藏': 'المفضلة', '类型': 'النوع', '收藏': 'المفضلة', '在听': 'قيد الاستماع', '听过': 'تم الاستماع',
+      '我的收藏': 'المفضلة', '类型': 'النوع', '收藏': 'المفضلة', '标记': 'مُعلّم', '在听': 'قيد الاستماع', '听过': 'تم الاستماع',
       '重听': 'إعادة الاستماع', '稍后': 'لاحقًا', '我的评价': 'مراجعاتي', '收藏时间': 'تاريخ الإضافة', '发售日': 'تاريخ الإصدار',
       '用户名': 'اسم المستخدم', '密码': 'كلمة المرور', 'ASMR Online 账号': 'حساب ASMR Online',
       '使用 asmr.one 账号登录后可查看收藏与进度': 'سجّل الدخول بحساب asmr.one لعرض المفضلة والتقدم',
@@ -148,7 +148,7 @@
     i18n: copy,
     key: 'asmrone',
     name: 'ASMR Online',
-    version: '0.0.2',
+    version: '0.0.3',
     minAppVersion: '0.13.6',
     type: 'voice',
     category: 'asmr',
@@ -167,10 +167,10 @@
       {key: 'rating', label: '评分最高', options: [subtitleOption()]},
       {key: 'subtitle', label: '有字幕', options: [subtitleOption()]},
       {key: 'favorites', label: '我的收藏', options: [
-        {key: 'type', label: '类型', type: 'select', default: 'marked', values: [
-          {value: 'marked', label: '收藏'}, {value: 'listening', label: '在听'},
-          {value: 'listened', label: '听过'}, {value: 'replay', label: '重听'},
-          {value: 'postponed', label: '稍后'}, {value: 'reviews', label: '我的评价'},
+        {key: 'type', label: '类型', type: 'select', default: 'all', values: [
+          {value: 'all', label: '收藏'}, {value: 'marked', label: '标记'},
+          {value: 'listening', label: '在听'}, {value: 'listened', label: '听过'},
+          {value: 'replay', label: '重听'}, {value: 'postponed', label: '稍后'},
         ]},
         {key: 'order', label: '排序', type: 'select', default: 'updated_at', values: [
           {value: 'updated_at', label: '收藏时间'}, {value: 'userRating', label: '评分'},
@@ -384,11 +384,12 @@
     },
     async favorites(request = {}) {
       const options = request.options && typeof request.options === 'object' ? request.options : {};
-      const type = options.type === 'reviews' || FAVORITE_FILTERS.has(options.type) ? options.type : 'marked';
+      const type = options.type === 'all' || options.type === 'reviews' || FAVORITE_FILTERS.has(options.type)
+        ? options.type : 'all';
       const order = FAVORITE_ORDERS.has(options.order) ? options.order : 'updated_at';
       const page = this.pageNumber(request.page);
       const params = {order, sort: 'desc', page, pageSize: PAGE_SIZE};
-      if (type !== 'reviews') params.filter = type;
+      if (type !== 'all' && type !== 'reviews') params.filter = type;
       const data = await this.authGet('/api/review', params);
       return this.pageResult(data, page);
     },
